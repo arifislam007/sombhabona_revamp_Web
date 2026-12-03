@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { BookOpen, Wrench, Heart, TrendingUp, Users, CheckCircle } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 import { useFormSubmit } from "@/lib/use-form-submit";
@@ -13,6 +14,9 @@ const ways = [
   { icon: Heart, title: "Community Outreach", desc: "Help organize events and welfare programs" },
   { icon: TrendingUp, title: "Fundraising & Advocacy", desc: "Expand our reach and amplify our impact" },
 ];
+
+// Volunteer headshots, cropped from Voluntering_3–10 in the photo selection.
+const volunteerFaces = [3, 4, 5, 6, 7, 8, 9, 10].map((n) => `/gallery/volunteer-face-${n}.jpg`);
 
 export function Volunteer({ t }: { t: Dict }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", skill: "", message: "" });
@@ -33,6 +37,23 @@ export function Volunteer({ t }: { t: Dict }) {
               {t.volunteer.title}
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-6">{t.volunteer.sub}</p>
+
+            <ul className="flex -space-x-3 mb-6" aria-label="Sombhabona volunteers">
+              {volunteerFaces.map((src) => (
+                <li
+                  key={src}
+                  className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden ring-2 ring-background bg-muted"
+                >
+                  <Image
+                    src={src}
+                    alt="Sombhabona volunteer in a team T-shirt"
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </li>
+              ))}
+            </ul>
 
             <div className="flex gap-6 mb-8">
               <div>

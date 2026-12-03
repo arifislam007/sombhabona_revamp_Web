@@ -13,7 +13,7 @@ const stories = [
     quote:
       "Before joining Pushpokoli School, I had never held a book of my own. Now I look forward to learning something new every day.",
     color: "bg-primary/10 text-primary",
-    img: "/gallery/education-new-books.jpg",
+    img: "/gallery/program-education.jpg",
   },
   {
     tag: "Sombhabona ICT Graduate",
@@ -27,14 +27,14 @@ const stories = [
     quote:
       "The skill training program gave me a way to support my family and a sense of independence I hadn't felt before.",
     color: "bg-primary/10 text-primary",
-    img: "/gallery/craft-clay-flowers-1.jpg",
+    img: "/gallery/program-onindito-naree.jpg",
   },
   {
     tag: "Community Volunteer",
     quote:
       "Volunteering with Sombhabona showed me how much difference consistent, local support can make for a family.",
     color: "bg-muted text-primary",
-    img: "/gallery/volunteer-team.jpg",
+    img: "/gallery/volunteering-2.jpg",
   },
 ];
 

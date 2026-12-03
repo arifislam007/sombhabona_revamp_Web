@@ -34,6 +34,10 @@ export function Gallery({ t }: { t: Dict }) {
     { src: "/gallery/volunteers-poster.jpg", alt: "Two volunteers in green shirts pointing at a Sombhabona poster", cat: 1, span: "" },
     { src: "/gallery/community-swing.jpg", alt: "Children crowding onto a colourful swing at a community fair", cat: 3, span: "" },
     { src: "/gallery/community-victory-day-street.jpg", alt: "Two children holding the national flag on a street painted with alpona", cat: 3, span: "" },
+    { src: "/gallery/community-cultural-program.jpg", alt: "Pushpokoli students in saris dancing on stage at a cultural program", cat: 3, span: "col-span-2" },
+    { src: "/gallery/volunteering-1.jpg", alt: "A Sombhabona volunteer wrapping a blanket around a smiling child", cat: 4, span: "row-span-2" },
+    { src: "/gallery/volunteering-2.jpg", alt: "A young volunteer with a megaphone during flood outreach", cat: 3, span: "row-span-2" },
+    { src: "/gallery/program-onindito-naree.jpg", alt: "Onindito Naree women gathered with a banner for International Women's Day", cat: 2, span: "col-span-2" },
   ];
   const cats = t.gallery.cats;
   const filtered = cat === 0 ? allImgs : allImgs.filter((i) => i.cat === cat);

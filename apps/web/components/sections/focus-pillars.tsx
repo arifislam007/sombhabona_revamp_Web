@@ -44,7 +44,7 @@ export function FocusPillars({ t }: { t: Dict }) {
       stat: [`${siteConfig.stats.activeVolunteers}+`, "Active Volunteers"],
       cta: t.hero.cta2,
       target: "volunteer",
-      image: "/gallery/volunteer-team.jpg",
+      image: "/gallery/volunteering-1.jpg",
     },
     education: {
       icon: GraduationCap,
@@ -61,7 +61,7 @@ export function FocusPillars({ t }: { t: Dict }) {
       stat: [`${siteConfig.stats.studentsEducated.toLocaleString()}+`, "Students Educated"],
       cta: "Sponsor a Child",
       target: "donation",
-      image: "/gallery/education-new-books.jpg",
+      image: "/gallery/program-education.jpg",
     },
     skillDevelopment: {
       icon: Wrench,

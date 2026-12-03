@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Heart, Users } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 import { IMGS } from "@/lib/images";
@@ -9,6 +10,17 @@ import { siteConfig } from "@/content/site";
 
 export function Hero({ t }: { t: Dict }) {
   const years = new Date().getFullYear() - siteConfig.foundedYear;
+  const slides = IMGS.heroSlides;
+  const [slide, setSlide] = useState(0);
+  // Autoplay stops once a visitor picks a slide, and never runs for reduced-motion users.
+  const [autoplay, setAutoplay] = useState(true);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!autoplay || reduceMotion) return;
+    const id = setInterval(() => setSlide((s) => (s + 1) % slides.length), 6000);
+    return () => clearInterval(id);
+  }, [autoplay, reduceMotion, slides.length]);
 
   const miniStats: [string, string][] = [
     [`${siteConfig.stats.studentsEducated.toLocaleString()}+`, t.stats.students],
@@ -18,14 +30,20 @@ export function Hero({ t }: { t: Dict }) {
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      <Image
-        src={IMGS.hero}
-        alt="Children and volunteers at a Sombhabona winter clothing distribution"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[60%_30%]"
-      />
+      {slides.map((s, i) => (
+        <Image
+          key={s.src}
+          src={s.src}
+          alt={s.alt}
+          aria-hidden={i !== slide}
+          fill
+          preload={i === 0}
+          sizes="100vw"
+          className={`object-cover ${s.position} transition-opacity duration-1000 motion-reduce:transition-none ${
+            i === slide ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
       <div className="absolute inset-0 bg-gradient-to-r from-[#0E2A22]/90 via-[#0E2A22]/60 to-[#0E2A22]/10" />
       <div className="absolute inset-0 bg-[#0E2A22]/45 lg:hidden" />
       <motion.div
@@ -69,6 +87,23 @@ export function Hero({ t }: { t: Dict }) {
           ))}
         </div>
       </motion.div>
-          </section>
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex gap-2" role="group" aria-label="Hero slides">
+        {slides.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => {
+              setSlide(i);
+              setAutoplay(false);
+            }}
+            aria-label={`Show slide ${i + 1} of ${slides.length}`}
+            aria-current={i === slide}
+            className={`h-2.5 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary ${
+              i === slide ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+            }`}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

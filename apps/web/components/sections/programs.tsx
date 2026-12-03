@@ -18,11 +18,11 @@ const colors = [
   { color: "text-primary", bg: "bg-secondary/25" },
 ];
 const images = [
-  "/gallery/program-school-lesson.jpg", // Pushpokoli School
+  "/gallery/program-education.jpg", // Pushpokoli School
   "/gallery/program-sponsor-child.jpg", // Sponsor A Children
   "/gallery/training-ict-program.jpg", // Sombhabona ICT
-  "/gallery/craft-clay-flowers-1.jpg", // Onindito Naree
-  "/gallery/training-ict-graduation.jpg", // Sawnirvor Project
+  "/gallery/program-onindito-naree.jpg", // Onindito Naree
+  "/gallery/program-sonirvor.jpg", // Sawnirvor Project
   "/gallery/craft-clay-flowers-2.jpg", // Amar Ghor Amar Karkhana
 ];
 

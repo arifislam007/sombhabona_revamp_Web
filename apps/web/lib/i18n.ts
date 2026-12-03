@@ -85,12 +85,12 @@ export const T = {
         {
           title: "Festivals of warmth",
           text: "Winter and Eid festivals bring warm clothes, meals and celebration to hundreds of children.",
-          alt: "Children in green sweatshirts seated at a long table at a winter festival",
+          alt: "Pushpokoli students in saris dancing on stage at the winter festival",
         },
         {
           title: "Young voices",
           text: "Young people from our community speak up, volunteer and help lead events.",
-          alt: "A young woman speaking into a microphone at a Sombhabona event",
+          alt: "A young volunteer speaking through a megaphone during flood outreach",
         },
       ],
     },
@@ -265,12 +265,12 @@ export const T = {
         {
           title: "উষ্ণতার উৎসব",
           text: "শীত ও ঈদ উৎসবে শত শত শিশুর কাছে পৌঁছে যায় গরম কাপড়, খাবার ও আনন্দ।",
-          alt: "শীত উৎসবে লম্বা টেবিলে সবুজ সোয়েটশার্ট পরা শিশুরা",
+          alt: "শীত উৎসবের মঞ্চে শাড়ি পরে নাচছে পুষ্পকলির শিক্ষার্থীরা",
         },
         {
           title: "তরুণ কণ্ঠ",
           text: "আমাদের সমাজের তরুণেরা কথা বলে, স্বেচ্ছাসেবা দেয় এবং অনুষ্ঠান পরিচালনায় সহায়তা করে।",
-          alt: "সম্ভাবনার অনুষ্ঠানে মাইক্রোফোনে কথা বলছেন একজন তরুণী",
+          alt: "বন্যা-সহায়তা কার্যক্রমে মেগাফোনে কথা বলছেন একজন তরুণ স্বেচ্ছাসেবক",
         },
       ],
     },

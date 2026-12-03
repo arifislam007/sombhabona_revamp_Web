@@ -8,8 +8,8 @@ import { Reveal } from "@/components/reveal";
 const photos = [
   "/gallery/journey-open-air-class.jpg",
   "/gallery/journey-community-activity.jpg",
-  "/gallery/journey-winter-festival.jpg",
-  "/gallery/journey-youth-speaker.jpg",
+  "/gallery/community-cultural-program.jpg", // festival.jpeg
+  "/gallery/volunteering-2.jpg", // young_voice.jpeg
 ];
 
 export function Journey({ t }: { t: Dict }) {
