@@ -67,6 +67,16 @@ export const T = {
         "Coordinated with local communities across program districts",
       ],
     },
+    victory: {
+      badge: "55 Years of Victory · 16 December",
+      label: "16 December 1971 – 2026",
+      number: "55",
+      title: "Years of Victory",
+      sub: "On Bijoy Dibos we honour the freedom fighters and martyrs of 1971, and celebrate with the children of Pushpokoli School: the generation that victory was won for.",
+      cta: "Celebrate with a Donation",
+      alt1: "Children and teachers holding the national flag at a Victory Day event",
+      alt2: "Two children holding the national flag on a street painted with alpona",
+    },
     journey: {
       label: "Our Journey",
       title: "From the Street to the Classroom",
@@ -136,10 +146,10 @@ export const T = {
       sponsorTraining: "Support ICT Training",
       custom: "Custom Amount",
       causes: "Where Your Donation Goes",
-      donate: "Donate via bKash",
+      donate: "Donate via shurjoPay",
       currency: "BDT",
       monthlyNote:
-        "Monthly pledges are charged today via bKash; our team will follow up to arrange future months.",
+        "Monthly pledges are charged today via shurjoPay; our team will follow up to arrange future months.",
     },
     network: {
       label: "Working Together",
@@ -247,6 +257,16 @@ export const T = {
         "কার্যক্রম এলাকাজুড়ে স্থানীয় সম্প্রদায়ের সাথে সমন্বিত",
       ],
     },
+    victory: {
+      badge: "বিজয়ের ৫৫ বছর · ১৬ ডিসেম্বর",
+      label: "১৬ ডিসেম্বর ১৯৭১ – ২০২৬",
+      number: "৫৫",
+      title: "বছরের বিজয় উদযাপন",
+      sub: "মহান বিজয় দিবসে আমরা শ্রদ্ধাভরে স্মরণ করি ১৯৭১-এর মুক্তিযোদ্ধা ও শহীদদের, আর উদযাপন করি পুষ্পকলি স্কুলের শিশুদের সঙ্গে, যে প্রজন্মের জন্য এই বিজয়।",
+      cta: "অনুদান দিয়ে উদযাপনে যুক্ত হোন",
+      alt1: "বিজয় দিবসের অনুষ্ঠানে জাতীয় পতাকা হাতে শিশু ও শিক্ষকেরা",
+      alt2: "আলপনা আঁকা রাস্তায় জাতীয় পতাকা হাতে দুই শিশু",
+    },
     journey: {
       label: "আমাদের পথচলা",
       title: "রাস্তা থেকে শ্রেণিকক্ষে",
@@ -316,9 +336,9 @@ export const T = {
       sponsorTraining: "আইসিটি প্রশিক্ষণ সমর্থন করুন",
       custom: "কাস্টম পরিমাণ",
       causes: "আপনার দান যেখানে যায়",
-      donate: "বিকাশে দান করুন",
+      donate: "শিওরপে-তে দান করুন",
       currency: "টাকা",
-      monthlyNote: "মাসিক প্রতিশ্রুতি আজ বিকাশের মাধ্যমে চার্জ করা হবে; পরবর্তী মাসগুলোর জন্য আমাদের দল যোগাযোগ করবে।",
+      monthlyNote: "মাসিক প্রতিশ্রুতি আজ শিওরপে-এর মাধ্যমে চার্জ করা হবে; পরবর্তী মাসগুলোর জন্য আমাদের দল যোগাযোগ করবে।",
     },
     network: {
       label: "একসাথে কাজ করছি",

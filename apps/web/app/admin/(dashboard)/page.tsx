@@ -65,7 +65,7 @@ export default async function DonationsPage({ searchParams }: { searchParams: Pr
             <th scope="col" className={th}>Contact</th>
             <th scope="col" className={`${th} text-right`}>Amount</th>
             <th scope="col" className={th}>Status</th>
-            <th scope="col" className={th}>bKash trxID</th>
+            <th scope="col" className={th}>Transaction ID</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
@@ -84,7 +84,7 @@ export default async function DonationsPage({ searchParams }: { searchParams: Pr
               <td className={td}>
                 <StatusBadge status={r.status} />
               </td>
-              <td className={`${td} font-mono text-xs`}>{r.bkashTrxId ?? "—"}</td>
+              <td className={`${td} font-mono text-xs`}>{r.paymentTrxId ?? "—"}</td>
             </tr>
           ))}
         </tbody>

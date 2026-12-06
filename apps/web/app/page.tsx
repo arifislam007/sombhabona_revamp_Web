@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 import { T, type Lang } from "@/lib/i18n";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
+import { VictoryDay } from "@/components/sections/victory-day";
 import { FocusPillars } from "@/components/sections/focus-pillars";
 import { About } from "@/components/sections/about";
 import { Journey } from "@/components/sections/journey";
@@ -42,6 +43,7 @@ export default function Home() {
       <Navbar lang={lang} setLang={setLang} dark={dark} setDark={setDark} t={t} />
       <main id="main-content">
         <Hero t={t} />
+        <VictoryDay t={t} />
         <FocusPillars t={t} />
         <About t={t} />
         <Journey t={t} />

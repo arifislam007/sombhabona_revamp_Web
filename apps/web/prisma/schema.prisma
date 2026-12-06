@@ -42,7 +42,8 @@ model NewsletterSubscriber {
 }
 
 enum DonationMethod {
-  BKASH
+  BKASH // legacy: donations made before the switch to shurjoPay
+  SHURJOPAY
   BANK
   ZAKAT
 }
@@ -63,8 +64,9 @@ model Donation {
   recurring      Boolean        @default(false)
   method         DonationMethod
   status         DonationStatus @default(PENDING)
-  bkashPaymentId String?        @unique
-  bkashTrxId     String?
+  // Gateway ids: shurjoPay's sp_order_id and bank transaction id (bKash ids on older rows).
+  paymentId      String?        @unique
+  paymentTrxId   String?
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 

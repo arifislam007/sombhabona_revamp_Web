@@ -8,7 +8,7 @@ The page supports English/Bengali toggling and a light/dark theme, matching the 
 
 - **Next.js 16** (App Router, TypeScript, Tailwind CSS v4) — `apps/web`, single scrolling page (`app/page.tsx`) with anchor-linked sections (About, Impact, Programs, Relief Aid, Stories, Gallery, Volunteer, Donation, Support Network, News, Testimonials, Contact)
 - **PostgreSQL 16 + Prisma 7** (driver adapter via `pg`) — stores contact/volunteer form submissions, newsletter subscribers, and donation records
-- **bKash Tokenized Checkout API** for online donations (one-time or a "monthly" pledge — see note below), plus static bank transfer / Zakat details
+- **shurjoPay** payment gateway for online donations (bKash, Nagad, Rocket, cards, internet banking) (one-time or a "monthly" pledge — see note below), plus static bank transfer / Zakat details
 - **Nginx** reverse proxy in front of the app
 
 ## Project layout
@@ -20,7 +20,7 @@ apps/web/                  Next.js application
                              Gallery, Volunteer, Donation, Support Network, News,
                              Testimonials, Contact, Footer
   content/                   site copy (programs, org info, events, stories)
-  lib/                       i18n dictionary, prisma client, mailer, bKash client, images
+  lib/                       i18n dictionary, prisma client, mailer, shurjoPay client, images
   prisma/                    schema + migrations
 figma_code/                 original Figma-exported design reference (not part of the build)
 nginx/                      reverse proxy config
@@ -69,8 +69,8 @@ See `.env.example` at the repo root (used by Docker Compose) and `apps/web/.env.
 
 - `DATABASE_URL` — Postgres connection string
 - `SMTP_*`, `NOTIFY_EMAIL` — optional; if unset, staff notification emails are silently skipped
-- `BKASH_*` — bKash Tokenized Checkout credentials (defaults point at the sandbox base URL)
-- `NEXT_PUBLIC_SITE_URL` — public origin used to build the bKash callback URL
+- `SHURJOPAY_BASE_URL`, `SHURJOPAY_USERNAME`, `SHURJOPAY_PASSWORD`, `SHURJOPAY_PREFIX` — shurjoPay credentials. `.env.example` holds the sandbox values; in production all four are required (the app refuses to start a payment without them rather than fall back to the sandbox)
+- `NEXT_PUBLIC_SITE_URL` — public origin used to build the shurjoPay return URL
 
 ## What changed from the Figma prototype
 
@@ -98,7 +98,7 @@ The homepage now leads with an interactive "Three Pillars" section (`components/
 
 ## Staff admin area (`/admin`)
 
-Read-only lists of donations, contact messages, volunteer applications and newsletter subscribers, with search, date filters (Dhaka time), CSV download, and a "Check pending with bKash" action. It is off unless both of these are set in `.env`:
+Read-only lists of donations, contact messages, volunteer applications and newsletter subscribers, with search, date filters (Dhaka time), CSV download, and a "Check pending with shurjoPay" action. It is off unless both of these are set in `.env`:
 
 - `ADMIN_PASSWORD` — the shared staff password (use a long, unique one).
 - `ADMIN_SESSION_SECRET` — 32+ random characters, different from the password (`openssl rand -hex 32`). Changing either value logs everyone out.
@@ -111,17 +111,23 @@ The login is limited to 5 wrong attempts per visitor (40 in total) per 15 minute
 - `TRUSTED_PROXY_HOPS` (default `1`) — how many proxies sit in front of the app (a single nginx = 1; host nginx + the Docker nginx = 2). Used to find the real visitor IP for rate limiting. The proxy must append to `X-Forwarded-For` (`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`).
 - Put HSTS and TLS in the outer proxy; the app sets CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy` itself.
 
-## Payments (bKash)
+## Payments (shurjoPay)
 
-The callback never trusts the browser URL. A donation becomes `COMPLETED` only when bKash confirms the payment, the payment ID matches, and the amount equals what was stored. If bKash cannot be reached the donation stays `PENDING` (donors see a "we are confirming" page) and can be settled later from the admin page. Abandoned checkouts are closed after 24 hours.
+Flow: `POST /api/shurjopay/create` stores a `PENDING` donation and returns shurjoPay's checkout URL → the donor pays on shurjoPay → shurjoPay sends the browser to `/api/shurjopay/return?order_id=…` (for both payment and cancel).
+
+The return handler never trusts the browser URL: it asks shurjoPay's verification API. A donation becomes `COMPLETED` only when shurjoPay reports `sp_code 1000`, the shurjoPay order ID and our donation ID both match, and the amount equals what was stored. It becomes `FAILED` (1001) or `CANCELLED` (1061) only when shurjoPay says so. If shurjoPay cannot be reached, or returns a code we do not recognise, the donation stays `PENDING` (donors see a "we are confirming" page) for the admin "Check pending" action or a human. Checkouts still `initiated` (1068, never paid) are closed after 24 hours.
+
+shurjoPay requires a Bangladeshi mobile number, so the donation form asks for one. It also requires an address and city, which the form does not collect; they are sent as "Not provided".
+
+Donations made through bKash before the switch keep `method = BKASH` and their ids (the columns were renamed to `paymentId` / `paymentTrxId`). They can no longer be checked automatically; settle any still `PENDING` by hand in the bKash merchant panel.
 
 ## Tests
 
-`npm test` (in `apps/web`) runs unit tests for admin filters/CSV, sessions, IP/rate-limit handling and the bKash callback state machine.
+`npm test` (in `apps/web`) runs unit tests for admin filters/CSV, sessions, IP/rate-limit handling and the shurjoPay return/verification state machine.
 
 ## Notes / follow-ups
 
 - Bengali translations in `apps/web/lib/i18n.ts` are a best-effort machine/AI translation — have a native speaker review before launch.
-- "Monthly" donations only charge once today via bKash (there's no real recurring billing integration); the UI note under the toggle says the team follows up manually for future months.
-- bKash credentials in `.env.example` are blank; the sandbox base URL is set by default. Swap in production credentials and `BKASH_BASE_URL` before going live.
+- "Monthly" donations only charge once today via shurjoPay (there's no real recurring billing integration); the UI note under the toggle says the team follows up manually for future months.
+- shurjoPay sandbox credentials are in `.env.example`. Before going live, set the production `SHURJOPAY_BASE_URL`, merchant username/password and the order prefix shurjoPay assigns you.
 - No authentication/admin UI exists; content changes are made by editing files in `apps/web/content/` and `apps/web/lib/i18n.ts`, then redeploying.

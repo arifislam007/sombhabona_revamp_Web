@@ -9,6 +9,8 @@ import { SectionHeading } from "@/components/section-heading";
 const amounts = [100, 250, 500, 1500, 2500, 5000];
 const MIN_AMOUNT = 10;
 const MAX_AMOUNT = 500_000;
+// shurjoPay requires a Bangladeshi mobile number (same rule as the server).
+const BD_MOBILE = /^(?:\+?88)?01[3-9]\d{8}$/;
 
 const inputClass =
   "w-full px-4 py-2.5 rounded-xl border bg-input-background dark:bg-muted/30 text-foreground text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -19,6 +21,7 @@ export function Donation({ t }: { t: Dict }) {
   const [custom, setCustom] = useState("");
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
+  const [donorPhone, setDonorPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,9 +29,11 @@ export function Donation({ t }: { t: Dict }) {
   const amountValid = Number.isInteger(finalAmount) && finalAmount >= MIN_AMOUNT && finalAmount <= MAX_AMOUNT;
   const [touched, setTouched] = useState(false);
   const nameError = touched && !donorName.trim();
+  const phoneValid = BD_MOBILE.test(donorPhone.replace(/[\s-]/g, ""));
+  const phoneError = touched && !phoneValid;
   const amountError = touched && !amountValid;
 
-  // Returning from bKash with the browser back button restores this page from cache with
+  // Returning from shurjoPay with the browser back button restores this page from cache with
   // `submitting` still true; re-enable the form.
   useEffect(() => {
     const onShow = (e: PageTransitionEvent) => {
@@ -40,30 +45,33 @@ export function Donation({ t }: { t: Dict }) {
 
   async function handleDonate() {
     setTouched(true);
-    if (!donorName.trim() || !amountValid) {
+    if (!donorName.trim() || !phoneValid || !amountValid) {
       setError(
         !donorName.trim()
           ? "Please enter your name."
-          : `Please enter a whole amount between ৳${MIN_AMOUNT} and ৳${MAX_AMOUNT.toLocaleString()}.`
+          : !phoneValid
+            ? "Please enter a valid Bangladeshi mobile number, e.g. 01XXXXXXXXX."
+            : `Please enter a whole amount between ৳${MIN_AMOUNT} and ৳${MAX_AMOUNT.toLocaleString()}.`
       );
       return;
     }
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/bkash/create", {
+      const res = await fetch("/api/shurjopay/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           donorName,
           email: donorEmail,
+          phone: donorPhone,
           amount: finalAmount,
           recurring: type === "monthly",
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Unable to start payment.");
-      window.location.href = data.bkashURL;
+      window.location.href = data.checkoutURL;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
       setSubmitting(false);
@@ -108,6 +116,25 @@ export function Donation({ t }: { t: Dict }) {
                   aria-invalid={nameError || undefined}
                   aria-describedby={nameError ? "donation-error" : undefined}
                   className={`${inputClass} ${nameError ? "border-destructive" : "border-border"}`}
+                />
+              </div>
+              <div>
+                <label htmlFor="donor-phone" className="block text-sm font-medium text-foreground mb-1.5">
+                  Mobile number
+                </label>
+                <input
+                  id="donor-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  maxLength={20}
+                  placeholder="01XXXXXXXXX"
+                  value={donorPhone}
+                  onChange={(e) => setDonorPhone(e.target.value)}
+                  aria-invalid={phoneError || undefined}
+                  aria-describedby={phoneError ? "donation-error" : undefined}
+                  className={`${inputClass} ${phoneError ? "border-destructive" : "border-border"}`}
                 />
               </div>
               <div>
@@ -201,16 +228,16 @@ export function Donation({ t }: { t: Dict }) {
               type="button"
               onClick={handleDonate}
               disabled={submitting}
-              className="w-full flex items-center justify-center gap-2 border-2 border-accent-foreground bg-cta hover:bg-cta-hover text-accent-foreground py-4 rounded-xl font-bold text-base transition-colors shadow-lg shadow-black/20 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="w-full flex items-center justify-center gap-2 border-2 border-cta-foreground bg-cta hover:bg-cta-hover text-cta-foreground py-4 rounded-xl font-bold text-base transition-colors shadow-lg shadow-black/20 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <Heart size={18} aria-hidden="true" />
               {submitting
-                ? "Redirecting to bKash..."
+                ? "Redirecting to shurjoPay..."
                 : `${t.donation.donate} — ৳${(Number.isFinite(finalAmount) ? finalAmount : 0).toLocaleString()}${type === "monthly" ? " / month" : ""}`}
             </button>
 
             <p className="text-center text-xs text-muted-foreground mt-4 flex items-center justify-center gap-1">
-              <Shield size={12} aria-hidden="true" /> Secure bKash payment
+              <Shield size={12} aria-hidden="true" /> Secure payment by shurjoPay · bKash, Nagad, cards & more
             </p>
           </div>
 

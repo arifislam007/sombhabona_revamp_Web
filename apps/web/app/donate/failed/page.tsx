@@ -7,7 +7,7 @@ export default function DonateFailedPage() {
       <XCircle size={56} className="text-destructive mb-6" />
       <h1 className="font-display text-3xl font-bold">Payment not completed</h1>
       <p className="mt-4 max-w-md text-muted-foreground">
-        Your bKash payment was not completed. No amount has been charged. Please try again.
+        Your online payment was not completed. No amount has been charged. Please try again.
       </p>
       <Link
         href="/#donation"

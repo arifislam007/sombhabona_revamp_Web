@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:is(.dark *));
+/* Victory Day theme (see lib/occasion.ts): the `victory` class is set on <html> during the occasion. */
+@custom-variant victory (&:where(.victory, .victory *));
 
 :root {
   /* Brand: Shonar Green #0B6E4F, Sunrise Yellow #FFC727, Sprout Lime #8CCB3F,
@@ -21,6 +23,14 @@
   --accent-foreground: #0e2a22;
   --cta: #ffc727;
   --cta-hover: #e7b726;
+  --cta-foreground: #0e2a22;
+  /* Dark sections (hero overlay, impact, relief, footer). */
+  --deep: #0e2a22;
+  --deep-dark: #0a1f19;
+  --deep-soft: #0b6e4f;
+  /* Exact Bangladesh flag colours, for decoration only (red fails text contrast). */
+  --flag-green: #006a4e;
+  --flag-red: #f42a41;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --border: rgba(14, 42, 34, 0.14);
@@ -48,12 +58,70 @@
   --accent-foreground: #0e2a22;
   --cta: #ffc727;
   --cta-hover: #e7b726;
+  --cta-foreground: #0e2a22;
   --destructive: #f97066;
   --destructive-foreground: #0e2a22;
   --border: rgba(228, 243, 234, 0.14);
   --input: rgba(228, 243, 234, 0.08);
   --input-background: #0d382b;
   --ring: #8ccb3f;
+}
+
+/* ── 55th Victory Day theme: Bangladesh flag green #006A4E and red #F42A41 ──────────────
+   Text-bearing reds are deepened (#D01C35, white text 5.4:1); pure flag red is decoration only.
+   On dark sections: coral #FF8A94 (accent) and mint #7EE0A8 (secondary), both ≥ 4.5:1. */
+.victory {
+  --background: #fffdf7;
+  --foreground: #062a1f;
+  --card: #ffffff;
+  --card-foreground: #062a1f;
+  --popover: #ffffff;
+  --popover-foreground: #062a1f;
+  --primary: #006a4e;
+  --primary-hover: #00553e;
+  --primary-foreground: #fffdf7;
+  --secondary: #7ee0a8;
+  --secondary-foreground: #062a1f;
+  --muted: #eaf4ee;
+  --muted-foreground: #5a6b63;
+  --accent: #ff8a94;
+  --accent-foreground: #062a1f;
+  --cta: #d01c35;
+  --cta-hover: #b01529;
+  --cta-foreground: #ffffff;
+  --deep: #003b2b;
+  --deep-dark: #022a1e;
+  --deep-soft: #006a4e;
+  --border: rgba(6, 42, 31, 0.14);
+  --input-background: #ffffff;
+  --ring: #006a4e;
+}
+
+.victory.dark {
+  --background: #04170f;
+  --foreground: #fffdf7;
+  --card: #062a1f;
+  --card-foreground: #fffdf7;
+  --popover: #062a1f;
+  --popover-foreground: #fffdf7;
+  --primary: #4fd18b;
+  --primary-hover: #6fdda0;
+  --primary-foreground: #04170f;
+  --secondary: #7ee0a8;
+  --secondary-foreground: #04170f;
+  --muted: #0a3325;
+  --muted-foreground: #b4c2ba;
+  --accent: #ff8a94;
+  --accent-foreground: #04170f;
+  --cta: #d01c35;
+  --cta-hover: #b01529;
+  --cta-foreground: #ffffff;
+  --deep: #022a1e;
+  --deep-dark: #021a12;
+  --deep-soft: #006a4e;
+  --border: rgba(234, 244, 238, 0.14);
+  --input-background: #0a3325;
+  --ring: #4fd18b;
 }
 
 @theme inline {
@@ -74,6 +142,12 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-deep: var(--deep);
+  --color-deep-dark: var(--deep-dark);
+  --color-deep-soft: var(--deep-soft);
+  --color-flag-green: var(--flag-green);
+  --color-flag-red: var(--flag-red);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);

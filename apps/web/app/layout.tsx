@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/site";
+import { victoryThemeScript } from "@/lib/occasion";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -34,7 +35,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${notoBengali.variable} antialiased`}>
+    // suppressHydrationWarning: the head script may add the `victory` class before React hydrates.
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfair.variable} ${notoBengali.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: victoryThemeScript() }} />
+      </head>
       <body className="font-sans">
         <a
           href="#main-content"
