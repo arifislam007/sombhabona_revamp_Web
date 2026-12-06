@@ -189,7 +189,7 @@ These keep the normal look identical; occasion themes override them.
 
 ## 5. 55th Victory Day theme (`.victory` on `<html>`)
 
-Switched on by [`lib/occasion.ts`](../apps/web/lib/occasion.ts) (1–17 December 2026, Dhaka time, or
+Switched on by [`lib/occasion.ts`](../apps/web/lib/occasion.ts) (1–31 December 2026, Dhaka time, or
 `NEXT_PUBLIC_VICTORY_THEME=on|off`, preview with `?victory=1`). Elements only for the occasion use the
 `victory:` variant (e.g. `hidden victory:block`).
 

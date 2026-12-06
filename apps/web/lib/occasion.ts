@@ -12,9 +12,9 @@
 // Anyone can preview it outside the window with ?victory=1 (or hide it with ?victory=0).
 export const VICTORY_DAY = {
   edition: 55,
-  // December is "Bijoyer Mash" (month of victory); the theme runs through the day after Victory Day.
+  // December is "Bijoyer Mash" (month of victory); the theme runs for the whole month.
   start: "2026-12-01T00:00:00+06:00", // Asia/Dhaka
-  end: "2026-12-18T00:00:00+06:00", // exclusive
+  end: "2027-01-01T00:00:00+06:00", // exclusive: last day shown is 31 December
 } as const;
 
 type Mode = "auto" | "on" | "off";

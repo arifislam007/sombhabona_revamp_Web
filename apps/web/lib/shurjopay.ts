@@ -22,15 +22,19 @@ export const SP_CODE = {
   UNAUTHORIZED: "1064",
 } as const;
 
+// Trim: a .env saved on Windows (CRLF) makes Docker keep a trailing "\r" in every value, which
+// shurjoPay then rejects as "Invalid credentials". Credentials never legitimately end in whitespace.
+const env = (name: string) => process.env[name]?.trim() || undefined;
+
 function requireEnv(name: string): string {
-  const value = process.env[name];
+  const value = env(name);
   if (!value) throw new Error(`Missing required environment variable: ${name}`);
   return value;
 }
 
 // Never let a missing variable silently route real payments to the sandbox.
 function sandboxDefault(name: string, fallback: string): string {
-  const value = process.env[name];
+  const value = env(name);
   if (value) return value;
   if (process.env.NODE_ENV === "production") throw new Error(`Missing required environment variable: ${name}`);
   return fallback;
