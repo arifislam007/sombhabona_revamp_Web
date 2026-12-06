@@ -43,8 +43,8 @@ async function buildExport(type: string | null, f: ReturnType<typeof parseFilter
   if (type === "donations") {
     const rows = await prisma.donation.findMany({ where: donationWhere(f), orderBy, take });
     csv = toCsv(
-      ["Date (UTC)", "Donor", "Email", "Phone", "Amount (BDT)", "Recurring", "Status", "bKash trxID", "bKash paymentID", "ID"],
-      rows.map((r) => [r.createdAt, r.donorName, r.email, r.phone, r.amount, r.recurring, r.status, r.bkashTrxId, r.bkashPaymentId, r.id])
+      ["Date (UTC)", "Donor", "Email", "Phone", "Amount (BDT)", "Recurring", "Status", "Method", "Transaction ID", "Payment ID", "ID"],
+      rows.map((r) => [r.createdAt, r.donorName, r.email, r.phone, r.amount, r.recurring, r.status, r.method, r.paymentTrxId, r.paymentId, r.id])
     );
   } else if (type === "messages") {
     const rows = await prisma.contactSubmission.findMany({ where: contactWhere(f), orderBy, take });

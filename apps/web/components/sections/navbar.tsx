@@ -49,6 +49,11 @@ export function Navbar({
         scrolled ? "bg-background shadow-lg" : "bg-transparent"
       }`}
     >
+      {/* Victory Day: a slim flag-coloured band (green, red disc, green) along the top edge. */}
+      <div
+        aria-hidden="true"
+        className="hidden victory:block h-1.5 bg-[linear-gradient(90deg,var(--flag-green)_0_42%,var(--flag-red)_42%_58%,var(--flag-green)_58%)]"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Image
@@ -97,7 +102,7 @@ export function Navbar({
             </button>
             <a
               href="#donation"
-              className="hidden lg:flex items-center gap-1.5 border-2 border-accent-foreground bg-cta text-accent-foreground px-4 py-2 rounded-full text-sm font-semibold hover:bg-cta-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="hidden lg:flex items-center gap-1.5 border-2 border-cta-foreground bg-cta text-cta-foreground px-4 py-2 rounded-full text-sm font-semibold hover:bg-cta-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <Heart size={14} aria-hidden="true" /> {t.nav.donate}
             </a>
@@ -130,7 +135,7 @@ export function Navbar({
             <a
               href="#donation"
               onClick={() => setOpen(false)}
-              className="w-full flex items-center justify-center gap-2 border-2 border-accent-foreground bg-cta hover:bg-cta-hover text-accent-foreground py-2.5 rounded-full text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="w-full flex items-center justify-center gap-2 border-2 border-cta-foreground bg-cta hover:bg-cta-hover text-cta-foreground py-2.5 rounded-full text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <Heart size={14} aria-hidden="true" /> {t.nav.donate}
             </a>

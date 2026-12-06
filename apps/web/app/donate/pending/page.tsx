@@ -10,8 +10,8 @@ export default function DonatePendingPage() {
       <Clock size={56} aria-hidden="true" className="text-primary mb-6" />
       <h1 className="font-display text-3xl font-bold">We are confirming your payment</h1>
       <p className="mt-4 max-w-md text-muted-foreground">
-        We could not get a final answer from bKash yet. If money was taken from your account, we will record your
-        donation once bKash confirms it. Please do not pay again. Contact us if you have any questions.
+        We could not get a final answer from shurjoPay yet. If money was taken from your account, we will record your
+        donation once shurjoPay confirms it. Please do not pay again. Contact us if you have any questions.
       </p>
       <Link
         href="/"

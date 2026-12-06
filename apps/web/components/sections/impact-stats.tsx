@@ -38,7 +38,7 @@ export function ImpactStats({ t }: { t: Dict }) {
     <section
       id="impact"
       ref={ref}
-      className="py-20 lg:py-28 bg-[#0E2A22] dark:bg-[#0A1F19] text-[#FBF8EF]"
+      className="py-20 lg:py-28 bg-deep dark:bg-deep-dark text-[#FBF8EF]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={t.stats.label} title={t.stats.title} size="sm" light className="mb-14" />

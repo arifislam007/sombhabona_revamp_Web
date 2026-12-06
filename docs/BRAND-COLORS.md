@@ -175,3 +175,33 @@ Ratios were computed, not estimated. Body text needs **4.5:1**, large text and U
 
 - **Before:** blue `#1E3A8A` primary with orange `#C2410C` call-to-action.
 - **Now:** the green and yellow brand palette above, matching the Sombhabona logo (green and yellow).
+
+## 4. Shared tokens added for occasion themes
+
+These keep the normal look identical; occasion themes override them.
+
+| Token / Tailwind class | Normal light | Normal dark | Use |
+|---|---|---|---|
+| `cta-foreground` | `#0E2A22` | `#0E2A22` | Text and border on `bg-cta` buttons (use instead of `accent-foreground` there) |
+| `deep` / `deep-dark` | `#0E2A22` / `#0A1F19` | same | Dark sections: `bg-deep dark:bg-deep-dark`, hero overlay `from-deep/90` |
+| `deep-soft` | `#0B6E4F` | same | Relief gradient start |
+| `flag-green` / `flag-red` | `#006A4E` / `#F42A41` | same | Exact Bangladesh flag colours, decoration only |
+
+## 5. 55th Victory Day theme (`.victory` on `<html>`)
+
+Switched on by [`lib/occasion.ts`](../apps/web/lib/occasion.ts) (1–17 December 2026, Dhaka time, or
+`NEXT_PUBLIC_VICTORY_THEME=on|off`, preview with `?victory=1`). Elements only for the occasion use the
+`victory:` variant (e.g. `hidden victory:block`).
+
+| Token | Light | Dark | Why |
+|---|---|---|---|
+| `primary` | `#006A4E` flag green | `#4FD18B` | Cream on flag green 6.5:1 |
+| `cta` / `cta-hover` | `#D01C35` / `#B01529` | same | Flag red deepened: white text 5.4:1 (pure `#F42A41` is only 4.0:1) |
+| `cta-foreground` | `#FFFFFF` | `#FFFFFF` | |
+| `accent` | `#FF8A94` coral | same | Readable red on dark green (≥ 4.5:1) |
+| `secondary` | `#7EE0A8` mint | same | Green numerals on dark sections |
+| `deep` / `deep-dark` | `#003B2B` / `#022A1E` | `#022A1E` / `#021A12` | Dark sections in deep flag green |
+| `background` / `muted` | `#FFFDF7` / `#EAF4EE` | `#04170F` / `#0A3325` | |
+
+Pure flag red (`flag-red`) is for the header band, the hero badge disc and the disc behind the Victory
+Day photos only. Never put text on it.

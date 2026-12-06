@@ -77,8 +77,8 @@ export function donationWhere(f: ListFilters): Prisma.DonationWhereInput {
             { donorName: contains(f.q) },
             { email: contains(f.q) },
             { phone: contains(f.q) },
-            { bkashTrxId: contains(f.q) },
-            { bkashPaymentId: contains(f.q) },
+            { paymentTrxId: contains(f.q) },
+            { paymentId: contains(f.q) },
           ],
         }
       : {}),

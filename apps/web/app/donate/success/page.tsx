@@ -7,7 +7,7 @@ export default function DonateSuccessPage() {
       <CheckCircle size={56} className="text-primary mb-6" />
       <h1 className="font-display text-3xl font-bold">Thank you for your donation!</h1>
       <p className="mt-4 max-w-md text-muted-foreground">
-        Your bKash payment was completed successfully. A confirmation will be sent to your email if provided.
+        Your online payment was completed successfully. A confirmation will be sent to your email if provided.
       </p>
       <Link
         href="/"
