@@ -28,9 +28,12 @@ model VolunteerApplication {
   phone     String
   skill     String
   message   String?
+  // Where the sign-up came from, e.g. "warmth-2026" for the Victory Day campaign page.
+  source    String?
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+  @@index([source])
 }
 
 model NewsletterSubscriber {
@@ -67,9 +70,40 @@ model Donation {
   // Gateway ids: shurjoPay's sp_order_id and bank transaction id (bKash ids on older rows).
   paymentId      String?        @unique
   paymentTrxId   String?
+  // Fundraising campaign the donation was made through, e.g. "warmth-2026" (null = general fund).
+  campaign       String?
+  // Victory Day campaign basket: how many blankets / sweaters this donation pays for.
+  blankets       Int?
+  sweaters       Int?
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
   @@index([createdAt])
+  @@index([status, createdAt])
+  @@index([campaign, status])
+}
+
+// Victory Day 4:31 PM tribute: one row per browser (its token lives in an httpOnly cookie).
+model TributePress {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  createdAt DateTime @default(now())
+}
+
+enum LetterStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// Thank-you letters to freedom fighters. Shown publicly only after staff approve them.
+model VictoryLetter {
+  id        String       @id @default(cuid())
+  name      String
+  district  String?
+  message   String
+  status    LetterStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+
   @@index([status, createdAt])
 }

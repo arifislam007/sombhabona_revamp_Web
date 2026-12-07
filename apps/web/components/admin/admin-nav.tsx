@@ -10,6 +10,7 @@ const tabs = [
   { href: "/admin/messages", label: "Messages" },
   { href: "/admin/volunteers", label: "Volunteers" },
   { href: "/admin/subscribers", label: "Subscribers" },
+  { href: "/admin/letters", label: "Victory Day" },
 ];
 
 export function AdminNav() {

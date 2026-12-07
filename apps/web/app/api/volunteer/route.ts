@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { notifyStaff } from "@/lib/mailer";
 import { guardRequest } from "@/lib/api-guard";
+import { WARMTH } from "@/lib/warmth-campaign";
 
 const schema = z
   .object({
@@ -16,6 +17,7 @@ const schema = z
       .regex(/^\+?\d[\d\s-]*$/, "Invalid phone number"),
     skill: z.string().trim().min(1).max(200),
     message: z.string().trim().max(2000).optional(),
+    source: z.literal(WARMTH.id).optional(),
   })
   .strict();
 
@@ -33,7 +35,7 @@ export async function POST(request: Request) {
 
   try {
     await notifyStaff(
-      "New volunteer application",
+      application.source ? "New volunteer application (Victory Day campaign)" : "New volunteer application",
       `Name: ${application.name}\nEmail: ${application.email}\nPhone: ${application.phone}\nSkill: ${application.skill}\n\n${application.message ?? ""}`
     );
   } catch (err) {

@@ -40,6 +40,11 @@ services:
       SHURJOPAY_USERNAME: ${SHURJOPAY_USERNAME:-}
       SHURJOPAY_PASSWORD: ${SHURJOPAY_PASSWORD:-}
       SHURJOPAY_PREFIX: ${SHURJOPAY_PREFIX:-}
+      # Victory Day campaign (/victory): price of one blanket and one sweater, in Taka.
+      WARMTH_BLANKET_PRICE: ${WARMTH_BLANKET_PRICE:-200}
+      WARMTH_SWEATER_PRICE: ${WARMTH_SWEATER_PRICE:-400}
+      # Only for rehearsing the 4:31 PM tribute early; leave empty in production.
+      WARMTH_TRIBUTE_OPENS_AT: ${WARMTH_TRIBUTE_OPENS_AT:-}
     ports:
       # Only the reverse proxy on this host should reach the app. Set WEB_BIND=0.0.0.0 only if
       # your proxy runs on another machine (then restrict port 8065 with a firewall).

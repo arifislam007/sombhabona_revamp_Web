@@ -6,6 +6,7 @@ type Row = {
   status: "PENDING" | "COMPLETED" | "FAILED" | "CANCELLED";
   paymentId: string | null;
   paymentTrxId: string | null;
+  campaign?: string | null;
   createdAt: Date;
 };
 
@@ -85,6 +86,24 @@ describe("shurjoPay return: success path", () => {
     sp.verify.mockResolvedValue(verified({ order_id: "NOKsomethingelse" }));
     expect(location(await call(`order_id=${ORDER}`))).toBe("/donate/pending");
     expect(db.row?.status).toBe("PENDING");
+  });
+});
+
+describe("shurjoPay return: Victory Day campaign", () => {
+  it("sends a completed campaign donor back to the campaign page with the donor frame unlocked", async () => {
+    db.row!.campaign = "warmth-2026";
+    sp.verify.mockResolvedValue(verified());
+    const res = await call(`order_id=${ORDER}`);
+    const url = new URL(res.headers.get("location")!);
+    expect(url.pathname).toBe("/victory");
+    expect(url.searchParams.get("thanks")).toBe("1");
+    expect(db.row?.status).toBe("COMPLETED");
+  });
+
+  it("a failed campaign donation still goes to the failed page (no thank-you)", async () => {
+    db.row!.campaign = "warmth-2026";
+    sp.verify.mockResolvedValue(verified({ sp_code: "1001", sp_message: "Failed" }));
+    expect(location(await call(`order_id=${ORDER}`))).toBe("/donate/failed");
   });
 });
 
