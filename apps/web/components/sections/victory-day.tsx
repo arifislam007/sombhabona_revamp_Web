@@ -30,12 +30,20 @@ export function VictoryDay({ t }: { t: Dict }) {
             {t.victory.title}
           </h2>
           <p className="text-lg text-white/90 max-w-xl mb-10 leading-relaxed">{t.victory.sub}</p>
-          <a
-            href="#donation"
-            className="inline-flex items-center gap-2 border-2 border-cta-foreground bg-cta hover:bg-cta-hover text-cta-foreground px-8 py-4 rounded-full font-bold text-lg transition-colors shadow-lg shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
-          >
-            <Heart size={20} aria-hidden="true" /> {t.victory.cta}
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="/victory"
+              className="inline-flex items-center gap-2 border-2 border-cta-foreground bg-cta hover:bg-cta-hover text-cta-foreground px-8 py-4 rounded-full font-bold text-lg transition-colors shadow-lg shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+            >
+              <Heart size={20} aria-hidden="true" /> {t.victory.campaign}
+            </a>
+            <a
+              href="#donation"
+              className="inline-flex items-center gap-2 border-2 border-white/60 text-white hover:bg-white/10 px-8 py-4 rounded-full font-bold text-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {t.victory.cta}
+            </a>
+          </div>
         </Reveal>
 
         <Reveal delay={150} className="relative grid grid-cols-2 gap-4 py-6">

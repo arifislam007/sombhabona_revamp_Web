@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { createShurjoPayment } from "@/lib/shurjopay";
 import { clientIp, guardRequest } from "@/lib/api-guard";
 import { siteUrl } from "@/lib/site-url";
+import { MAX_PER_ITEM, WARMTH, basketTotal, itemPrices } from "@/lib/warmth-campaign";
 
 // Bangladeshi mobile number (shurjoPay requires one): 01XXXXXXXXX, optionally with +88 / 88.
 const BD_MOBILE = /^(?:\+?88)?01[3-9]\d{8}$/;
@@ -16,10 +17,22 @@ const schema = z
       .string()
       .transform((v) => v.replace(/[\s-]/g, ""))
       .pipe(z.string().regex(BD_MOBILE, "Invalid mobile number")),
-    amount: z.number().int().min(10).max(500_000),
+    amount: z.number().int().min(10).max(500_000).optional(),
     recurring: z.boolean().optional(),
+    campaign: z.literal(WARMTH.id).optional(),
+    // Victory Day campaign: how many blankets / sweaters. The price is worked out here, never sent.
+    items: z
+      .object({
+        blankets: z.number().int().min(0).max(MAX_PER_ITEM),
+        sweaters: z.number().int().min(0).max(MAX_PER_ITEM),
+      })
+      .strict()
+      .refine((i) => i.blankets + i.sweaters > 0)
+      .optional(),
   })
-  .strict();
+  .strict()
+  // A campaign donation is a basket of items; any other donation is a plain amount.
+  .refine((d) => (d.campaign ? d.items !== undefined && d.amount === undefined : d.amount !== undefined && !d.items));
 
 export async function POST(request: Request) {
   const blocked = guardRequest(request, "shurjopay-create", { limit: 10, windowMs: 10 * 60_000 });
@@ -31,13 +44,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid donation details." }, { status: 400 });
   }
 
+  const items = parsed.data.items;
+  const amount = items ? basketTotal(items, itemPrices()) : parsed.data.amount!;
+
   const donation = await prisma.donation.create({
     data: {
       donorName: parsed.data.donorName,
       email: parsed.data.email || undefined,
       phone: parsed.data.phone,
-      amount: parsed.data.amount,
+      amount,
       recurring: parsed.data.recurring ?? false,
+      campaign: parsed.data.campaign,
+      blankets: items?.blankets,
+      sweaters: items?.sweaters,
       method: "SHURJOPAY",
       status: "PENDING",
     },
@@ -49,7 +68,7 @@ export async function POST(request: Request) {
     const returnUrl = `${siteUrl()}/api/shurjopay/return`;
     const payment = await createShurjoPayment({
       donationId: donation.id,
-      amount: parsed.data.amount,
+      amount,
       customerName: parsed.data.donorName,
       customerPhone: parsed.data.phone,
       customerEmail: parsed.data.email || undefined,
