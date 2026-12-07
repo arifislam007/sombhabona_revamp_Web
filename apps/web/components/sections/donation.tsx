@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Heart, Shield, GraduationCap, Wrench, DollarSign } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 import { programs } from "@/content/programs";
@@ -239,6 +240,18 @@ export function Donation({ t }: { t: Dict }) {
             <p className="text-center text-xs text-muted-foreground mt-4 flex items-center justify-center gap-1">
               <Shield size={12} aria-hidden="true" /> Secure payment by shurjoPay · bKash, Nagad, cards & more
             </p>
+
+            {/* Same accepted-methods strip as the footer, scaled down to fit the card's width. */}
+            <div className="mt-3 rounded-xl border border-border bg-white px-2 py-2">
+              <Image
+                src="/payments/shurjopay-pay-with.png"
+                alt="Pay with Mastercard, Visa, American Express, DBBL Nexus, UnionPay, bKash, Nagad, Rocket, Upay, Tap, OK Wallet, mCash, Islami Bank, AB Bank and Trust Bank. Powered by shurjoPay."
+                width={1698}
+                height={51}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="block w-full h-auto"
+              />
+            </div>
           </div>
 
           <div>
