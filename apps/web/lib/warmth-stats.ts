@@ -29,7 +29,7 @@ async function compute(): Promise<CampaignStats> {
     sweaters,
     items: blankets + sweaters,
     raised: (donations._sum.amount ?? 0) + basketTotal(offline, prices),
-    donors: donations._count._all,
+    donors: donations._count._all + offline.donors,
     letters,
     volunteers,
   };

@@ -1,9 +1,9 @@
 "use client";
 
 import { fmtNum, fmtTaka, type VDict, type VLang } from "@/lib/victory-i18n";
-import type { CampaignStats } from "@/lib/warmth-campaign";
+import type { PublicCampaignStats } from "@/lib/warmth-campaign";
 
-export function Progress({ stats, t, lang }: { stats: CampaignStats | null; t: VDict; lang: VLang }) {
+export function Progress({ stats, t, lang }: { stats: PublicCampaignStats | null; t: VDict; lang: VLang }) {
   const goal = stats?.goal ?? 1971;
   const funded = stats?.items ?? 0;
   const pct = Math.min(100, (funded / goal) * 100);
@@ -54,16 +54,20 @@ export function Progress({ stats, t, lang }: { stats: CampaignStats | null; t: V
       {reached ? (
         <p className="font-bold text-flag-green">{t.progress.reached}</p>
       ) : (
-        <dl className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <dt className="text-[#5b6a62]">{t.progress.raised}</dt>
-            <dd className="font-bold text-lg tabular-nums">{stats ? fmtTaka(stats.raised, lang) : "—"}</dd>
-          </div>
-          <div>
-            <dt className="text-[#5b6a62]">{t.progress.donors}</dt>
-            <dd className="font-bold text-lg tabular-nums">{stats ? fmtNum(stats.donors, lang) : "—"}</dd>
-          </div>
-        </dl>
+        // Hidden while WARMTH.showRaisedAndDonors is false (the server then leaves these numbers out).
+        stats?.raised !== undefined &&
+        stats.donors !== undefined && (
+          <dl className="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <dt className="text-[#5b6a62]">{t.progress.raised}</dt>
+              <dd className="font-bold text-lg tabular-nums">{fmtTaka(stats.raised, lang)}</dd>
+            </div>
+            <div>
+              <dt className="text-[#5b6a62]">{t.progress.donors}</dt>
+              <dd className="font-bold text-lg tabular-nums">{fmtNum(stats.donors, lang)}</dd>
+            </div>
+          </dl>
+        )
       )}
       {stats && (
         <p className="mt-4 text-xs text-[#5b6a62]">
