@@ -23,7 +23,7 @@ export const VT = {
     },
     donate: {
       title: "Keep a family warm this winter",
-      sub: "Choose blankets, sweaters or both, as many as you like. Every one goes to a family in need. Our volunteers hand them out between 17 and 31 December, and we post photos here.",
+      sub: "Choose blankets, sweaters or both, as many as you like. Every one goes to a family in need. Our volunteers hand them out between 16 and 31 December, and we post photos here.",
       items: { blankets: "Blanket", sweaters: "Sweater" },
       each: (price: string) => `${price} each`,
       count: { blankets: (n: string) => `${n} ${n === "1" ? "blanket" : "blankets"}`, sweaters: (n: string) => `${n} ${n === "1" ? "sweater" : "sweaters"}` },
@@ -123,7 +123,7 @@ export const VT = {
     },
     donate: {
       title: "এই শীতে একটি পরিবারকে উষ্ণ রাখুন",
-      sub: "কম্বল, সোয়েটার বা দুটোই, যত খুশি বেছে নিন। প্রতিটি পৌঁছাবে একটি অসহায় পরিবারের কাছে। ১৭ থেকে ৩১ ডিসেম্বর আমাদের স্বেচ্ছাসেবকরা বিতরণ করবেন এবং ছবি এখানে দেওয়া হবে।",
+      sub: "কম্বল, সোয়েটার বা দুটোই, যত খুশি বেছে নিন। প্রতিটি পৌঁছাবে একটি অসহায় পরিবারের কাছে। ১৬ থেকে ৩১ ডিসেম্বর আমাদের স্বেচ্ছাসেবকরা বিতরণ করবেন এবং ছবি এখানে দেওয়া হবে।",
       items: { blankets: "কম্বল", sweaters: "সোয়েটার" },
       each: (price: string) => `প্রতিটি ${price}`,
       count: { blankets: (n: string) => `${n}টি কম্বল`, sweaters: (n: string) => `${n}টি সোয়েটার` },
