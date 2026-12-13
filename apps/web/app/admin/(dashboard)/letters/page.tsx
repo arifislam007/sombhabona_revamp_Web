@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { formatDate, formatTaka, type SearchParams } from "@/lib/admin-data";
 import { getCampaignStats } from "@/lib/warmth-stats";
+import { WARMTH } from "@/lib/warmth-campaign";
 import { TableShell, td, th } from "@/components/admin/list-tools";
 import { LetterActions } from "@/components/admin/letter-actions";
 
@@ -34,7 +35,6 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
     ["Blankets · sweaters", `${stats.blankets.toLocaleString("en-US")} · ${stats.sweaters.toLocaleString("en-US")}`],
     ["Raised (completed)", formatTaka(stats.raised)],
     ["Donors", stats.donors.toLocaleString("en-US")],
-    ["4:31 PM tributes", stats.tributes.toLocaleString("en-US")],
     ["Letters written", stats.letters.toLocaleString("en-US")],
     ["Volunteer sign-ups", stats.volunteers.toLocaleString("en-US")],
   ];
@@ -43,9 +43,9 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
     <>
       <h1 className="mb-2 font-display text-2xl font-bold text-foreground">Victory Day campaign</h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        Counts on the public <Link href="/victory" className="underline">/victory</Link> page (refreshed every ~20 s). Blanket {formatTaka(stats.prices.blankets)}, sweater {formatTaka(stats.prices.sweaters)}.
+        Counts on the public <Link href="/victory" className="underline">/victory</Link> page (refreshed every ~20 s). Blanket {formatTaka(stats.prices.blankets)}, sweater {formatTaka(stats.prices.sweaters)}. Totals include gifts raised offline: {WARMTH.raisedOffline.blankets} blankets and {WARMTH.raisedOffline.sweaters} sweaters (set in lib/warmth-campaign.ts).
       </p>
-      <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+      <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {tiles.map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-border bg-card p-4">
             <dt className="text-xs text-muted-foreground">{label}</dt>

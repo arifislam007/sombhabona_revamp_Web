@@ -83,13 +83,6 @@ model Donation {
   @@index([campaign, status])
 }
 
-// Victory Day 4:31 PM tribute: one row per browser (its token lives in an httpOnly cookie).
-model TributePress {
-  id        String   @id @default(cuid())
-  token     String   @unique
-  createdAt DateTime @default(now())
-}
-
 enum LetterStatus {
   PENDING
   APPROVED

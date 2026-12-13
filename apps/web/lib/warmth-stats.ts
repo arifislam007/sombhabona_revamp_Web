@@ -1,37 +1,37 @@
 import { prisma } from "@/lib/prisma";
-import { WARMTH, itemPrices, tributeOpensAt, type CampaignStats } from "@/lib/warmth-campaign";
+import { WARMTH, basketTotal, itemPrices, type CampaignStats } from "@/lib/warmth-campaign";
 
 // Every visitor polls these counters, so they are computed at most once per CACHE_MS per web
-// replica instead of hitting the database on every request (16 December will be busy).
+// replica instead of hitting the database on every request.
 const CACHE_MS = 20_000;
 let cached: { at: number; value: Promise<CampaignStats> } | null = null;
 
 async function compute(): Promise<CampaignStats> {
-  const [donations, tributes, letters, volunteers] = await Promise.all([
+  const [donations, letters, volunteers] = await Promise.all([
     // Only donations made through the campaign page, and only once shurjoPay confirmed them.
     prisma.donation.aggregate({
       where: { campaign: WARMTH.id, status: "COMPLETED" },
       _sum: { amount: true, blankets: true, sweaters: true },
       _count: { _all: true },
     }),
-    prisma.tributePress.count(),
     prisma.victoryLetter.count({ where: { status: { not: "REJECTED" } } }),
     prisma.volunteerApplication.count({ where: { source: WARMTH.id } }),
   ]);
-  const blankets = donations._sum.blankets ?? 0;
-  const sweaters = donations._sum.sweaters ?? 0;
+  const prices = itemPrices();
+  // Online (confirmed shurjoPay) donations plus what was raised offline (WARMTH.raisedOffline).
+  const offline = WARMTH.raisedOffline;
+  const blankets = (donations._sum.blankets ?? 0) + offline.blankets;
+  const sweaters = (donations._sum.sweaters ?? 0) + offline.sweaters;
   return {
     goal: WARMTH.goal,
-    prices: itemPrices(),
+    prices,
     blankets,
     sweaters,
     items: blankets + sweaters,
-    raised: donations._sum.amount ?? 0,
+    raised: (donations._sum.amount ?? 0) + basketTotal(offline, prices),
     donors: donations._count._all,
-    tributes,
     letters,
     volunteers,
-    tributeOpensAt: tributeOpensAt(),
   };
 }
 
