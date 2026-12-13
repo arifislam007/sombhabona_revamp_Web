@@ -6,7 +6,7 @@ import Link from "next/link";
 import { MotionConfig } from "framer-motion";
 import { ArrowLeft, Camera, CheckCircle, Globe, Heart } from "lucide-react";
 import { VT, fmtNum, type VLang } from "@/lib/victory-i18n";
-import type { CampaignStats } from "@/lib/warmth-campaign";
+import type { PublicCampaignStats } from "@/lib/warmth-campaign";
 import { Progress } from "@/components/victory/progress";
 import { DonateForm } from "@/components/victory/donate-form";
 import { PhotoFrame } from "@/components/victory/photo-frame";
@@ -18,9 +18,9 @@ const POLL_MS = 30_000;
 
 export type Bump = (key: "letters" | "volunteers") => void;
 
-export function WarmthLanding({ initialStats, thanks }: { initialStats: CampaignStats | null; thanks: boolean }) {
+export function WarmthLanding({ initialStats, thanks }: { initialStats: PublicCampaignStats | null; thanks: boolean }) {
   const [lang, setLang] = useState<VLang>("bn");
-  const [stats, setStats] = useState<CampaignStats | null>(initialStats);
+  const [stats, setStats] = useState<PublicCampaignStats | null>(initialStats);
   const t = VT[lang];
 
   useEffect(() => {

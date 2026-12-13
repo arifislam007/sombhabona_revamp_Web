@@ -12,7 +12,11 @@ export const WARMTH = {
   end: "2027-01-01T00:00:00+06:00",
   // Already raised outside the website (cash, bank, direct gifts). Added to the online totals on
   // the progress bar. Update these numbers as offline gifts come in, then redeploy.
-  raisedOffline: { blankets: 0, sweaters: 501 },
+  // donors = how many people gave those offline gifts (added to the online donor count).
+  raisedOffline: { blankets: 0, sweaters: 501, donors: 0 },
+  // Show "সংগৃহীত" (amount raised) and "জন দাতা" (donors) on the public progress card.
+  // Hidden for now; staff still see both in the admin area. Set to true to show them again.
+  showRaisedAndDonors: false,
 } as const;
 
 export const LETTER_LIMITS = { name: 60, district: 60, messageMin: 10, messageMax: 500 } as const;
@@ -50,3 +54,15 @@ export type CampaignStats = {
   letters: number; // written (pending + approved; rejected ones are not counted)
   volunteers: number; // sign-ups through the campaign page
 };
+
+/** What the public page and /api/victory/stats receive: raised and donors only when switched on. */
+export type PublicCampaignStats = Omit<CampaignStats, "raised" | "donors"> & Partial<Pick<CampaignStats, "raised" | "donors">>;
+
+export function toPublicStats(stats: CampaignStats): PublicCampaignStats {
+  if (WARMTH.showRaisedAndDonors) return stats;
+  // Leave the figures out of the response entirely, so they are not just hidden on screen.
+  const rest: PublicCampaignStats = { ...stats };
+  delete rest.raised;
+  delete rest.donors;
+  return rest;
+}

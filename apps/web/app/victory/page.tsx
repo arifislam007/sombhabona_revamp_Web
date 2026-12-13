@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getCampaignStats } from "@/lib/warmth-stats";
 import { WarmthLanding } from "@/components/victory/landing";
-import type { CampaignStats } from "@/lib/warmth-campaign";
+import { toPublicStats, type PublicCampaignStats } from "@/lib/warmth-campaign";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,7 @@ export default async function VictoryPage({
 }) {
   const sp = await searchParams;
   // The page still works if the database is briefly unavailable; the counters fill in later.
-  const stats: CampaignStats | null = await getCampaignStats().catch((err) => {
+  const stats: PublicCampaignStats | null = await getCampaignStats().then(toPublicStats).catch((err) => {
     console.error("Failed to load campaign stats for /victory", err);
     return null;
   });
