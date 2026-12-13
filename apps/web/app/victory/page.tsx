@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "বিজয়ের উষ্ণতা · 1,971 blankets for 1,971 families",
   description:
-    "Celebrate 55 years of Victory: keep a family warm this winter, make your Victory Day photo frame, pay your respects at 4:31 PM on 16 December, and write to a freedom fighter.",
+    "Celebrate 55 years of Victory: keep a family warm this winter with a blanket or sweater, make your Victory Day photo frame, write to a freedom fighter, and volunteer with us.",
   openGraph: {
     title: "বিজয়ের উষ্ণতা · The Warmth of Victory",
     description: "1,971 blankets for 1,971 families, in honour of 1971. Join Sombhabona this Victory Day.",

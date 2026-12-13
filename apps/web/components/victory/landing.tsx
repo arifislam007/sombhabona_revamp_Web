@@ -10,14 +10,13 @@ import type { CampaignStats } from "@/lib/warmth-campaign";
 import { Progress } from "@/components/victory/progress";
 import { DonateForm } from "@/components/victory/donate-form";
 import { PhotoFrame } from "@/components/victory/photo-frame";
-import { Tribute, TributeMoment } from "@/components/victory/tribute";
 import { Letters } from "@/components/victory/letters";
 import { VolunteerForm } from "@/components/victory/volunteer-form";
 import { Reveal } from "@/components/reveal";
 
 const POLL_MS = 30_000;
 
-export type Bump = (key: "tributes" | "letters" | "volunteers") => void;
+export type Bump = (key: "letters" | "volunteers") => void;
 
 export function WarmthLanding({ initialStats, thanks }: { initialStats: CampaignStats | null; thanks: boolean }) {
   const [lang, setLang] = useState<VLang>("bn");
@@ -55,7 +54,6 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: Campaign
   const n = (v: number | undefined) => (v === undefined ? "—" : fmtNum(v, lang));
   const tiles = [
     [n(stats?.items), t.stats.blankets, "#donate"],
-    [n(stats?.tributes), t.stats.tributes, "#tribute"],
     [n(stats?.letters), t.stats.letters, "#letters"],
     [n(stats?.volunteers), t.stats.volunteers, "#volunteer"],
   ] as const;
@@ -151,7 +149,7 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: Campaign
           <section aria-label={t.stats.title} className="border-b border-border bg-muted/40">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <h2 className="sr-only">{t.stats.title}</h2>
-              <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {tiles.map(([value, label, href]) => (
                   <li key={href}>
                     <a
@@ -169,7 +167,6 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: Campaign
 
           <DonateForm t={t} lang={lang} prices={stats?.prices ?? null} />
           <PhotoFrame t={t} donorUnlocked={thanks} />
-          <Tribute t={t} lang={lang} stats={stats} onPressed={() => bump("tributes")} />
           <Letters t={t} lang={lang} written={stats?.letters} onSent={() => bump("letters")} />
           <VolunteerForm t={t} lang={lang} joined={stats?.volunteers} onJoined={() => bump("volunteers")} />
         </main>
@@ -181,7 +178,6 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: Campaign
           </div>
         </footer>
 
-        <TributeMoment t={t} lang={lang} opensAt={stats?.tributeOpensAt ?? null} />
       </div>
     </MotionConfig>
   );

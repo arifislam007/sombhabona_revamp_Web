@@ -10,10 +10,9 @@ export const WARMTH = {
   // Asia/Dhaka. The campaign runs for the whole month, like the Victory Day theme.
   start: "2026-12-01T00:00:00+06:00",
   end: "2027-01-01T00:00:00+06:00",
-  // 16 December 1971, 4:31 PM: the Instrument of Surrender was signed in Dhaka.
-  tributeAt: "2026-12-16T16:31:00+06:00",
-  // The full-screen one-minute tribute is shown for this long after tributeAt.
-  tributeMomentMs: 60_000,
+  // Already raised outside the website (cash, bank, direct gifts). Added to the online totals on
+  // the progress bar. Update these numbers as offline gifts come in, then redeploy.
+  raisedOffline: { blankets: 0, sweaters: 501 },
 } as const;
 
 export const LETTER_LIMITS = { name: 60, district: 60, messageMin: 10, messageMax: 500 } as const;
@@ -40,15 +39,6 @@ export function basketTotal(items: ItemCounts, prices: Prices): number {
   return items.blankets * prices.blankets + items.sweaters * prices.sweaters;
 }
 
-/**
- * When the tribute button opens. WARMTH_TRIBUTE_OPENS_AT (an ISO time) moves it, for rehearsing
- * the moment before the day; leave it unset in production.
- */
-export function tributeOpensAt(): number {
-  const override = Date.parse(process.env.WARMTH_TRIBUTE_OPENS_AT ?? "");
-  return Number.isFinite(override) ? override : Date.parse(WARMTH.tributeAt);
-}
-
 export type CampaignStats = {
   goal: number; // blankets + sweaters
   prices: Prices;
@@ -57,8 +47,6 @@ export type CampaignStats = {
   items: number; // blankets + sweaters, measured against the goal
   raised: number; // Taka, completed campaign donations
   donors: number;
-  tributes: number;
   letters: number; // written (pending + approved; rejected ones are not counted)
   volunteers: number; // sign-ups through the campaign page
-  tributeOpensAt: number; // epoch ms
 };
