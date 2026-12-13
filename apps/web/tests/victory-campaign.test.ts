@@ -2,10 +2,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => ({
   letters: [] as { name: string; district: string | null; message: string }[],
+  frames: 0,
 }));
 
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    frameUse: {
+      create: vi.fn(async ({ data }: { data: Record<string, never> }) => {
+        db.frames += 1;
+        return { id: "f", ...data };
+      }),
+    },
     victoryLetter: {
       create: vi.fn(async ({ data }: { data: { name: string; district: string | null; message: string } }) => {
         db.letters.push(data);
@@ -18,6 +25,7 @@ vi.mock("@/lib/prisma", () => ({
 vi.mock("@/lib/mailer", () => ({ notifyStaff: vi.fn(async () => undefined) }));
 
 import { POST as letter } from "@/app/api/victory/letters/route";
+import { POST as frame } from "@/app/api/victory/frame/route";
 
 let ip = 0;
 // A fresh client IP per request keeps the in-memory rate limiter out of these tests.
@@ -30,6 +38,22 @@ const req = (url: string, body?: unknown) =>
 
 beforeEach(() => {
   db.letters.length = 0;
+  db.frames = 0;
+});
+
+describe("photo frame count", () => {
+  it("records one anonymous count per call", async () => {
+    expect((await frame(req("/api/victory/frame"))).status).toBe(200);
+    expect(db.frames).toBe(1);
+  });
+
+  it("refuses requests from other websites", async () => {
+    const res = await frame(
+      new Request("http://localhost/api/victory/frame", { method: "POST", headers: { origin: "https://evil.example" } })
+    );
+    expect(res.status).toBe(403);
+    expect(db.frames).toBe(0);
+  });
 });
 describe("letters to freedom fighters", () => {
   it("stores a valid letter for review", async () => {

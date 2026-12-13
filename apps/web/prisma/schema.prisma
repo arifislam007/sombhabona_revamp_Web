@@ -83,6 +83,13 @@ model Donation {
   @@index([campaign, status])
 }
 
+// Victory Day photo frame: one anonymous row each time a browser makes its first frame.
+// Nothing about the person or the photo is stored (the photo never leaves their device).
+model FrameUse {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+}
+
 enum LetterStatus {
   PENDING
   APPROVED

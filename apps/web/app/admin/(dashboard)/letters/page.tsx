@@ -37,6 +37,7 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
     ["Donors", stats.donors.toLocaleString("en-US")],
     ["Letters written", stats.letters.toLocaleString("en-US")],
     ["Volunteer sign-ups", stats.volunteers.toLocaleString("en-US")],
+    ["Photo frames made", stats.frames.toLocaleString("en-US")],
   ];
 
   return (
@@ -45,7 +46,7 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
       <p className="mb-6 text-sm text-muted-foreground">
         Counts on the public <Link href="/victory" className="underline">/victory</Link> page (refreshed every ~20 s). Blanket {formatTaka(stats.prices.blankets)}, sweater {formatTaka(stats.prices.sweaters)}. Totals include gifts raised offline: {WARMTH.raisedOffline.blankets} blankets and {WARMTH.raisedOffline.sweaters} sweaters from {WARMTH.raisedOffline.donors} donors (set in lib/warmth-campaign.ts).
       </p>
-      <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
         {tiles.map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-border bg-card p-4">
             <dt className="text-xs text-muted-foreground">{label}</dt>
