@@ -12,6 +12,20 @@ const RED = "#f42a41";
 const MINT = "#7ee0a8";
 const GOLD = "#ffd166";
 const FILE_NAME = "bijoy-55-sombhabona.jpg";
+const COUNTED_KEY = "sb_frame_counted";
+
+// Adds this browser to the public "photo frames made" count, once. Only a count is sent:
+// never the photo or anything about the person.
+function countFirstFrame(onCounted: () => void) {
+  try {
+    if (localStorage.getItem(COUNTED_KEY) === "1") return;
+    localStorage.setItem(COUNTED_KEY, "1");
+  } catch {
+    return; // storage blocked (private mode): skip rather than count on every photo
+  }
+  onCounted();
+  fetch("/api/victory/frame", { method: "POST" }).catch(() => undefined);
+}
 
 // Sombhabona's symbol (the hands and child, without the name), cut from public/logo.png.
 const LOGO_SRC = "/brand/sombhabona-symbol.png";
@@ -134,7 +148,15 @@ async function drawFrame(photo: ImageBitmap, donor: boolean, t: VDict["frame"]):
   );
 }
 
-export function PhotoFrame({ t, donorUnlocked }: { t: VDict; donorUnlocked: boolean }) {
+export function PhotoFrame({
+  t,
+  donorUnlocked,
+  onFirstFrame,
+}: {
+  t: VDict;
+  donorUnlocked: boolean;
+  onFirstFrame: () => void;
+}) {
   const [photo, setPhoto] = useState<ImageBitmap | null>(null);
   const [donor, setDonor] = useState(donorUnlocked);
   const [result, setResult] = useState<{ url: string; file: File } | null>(null);
@@ -156,6 +178,7 @@ export function PhotoFrame({ t, donorUnlocked }: { t: VDict; donorUnlocked: bool
           return { url: URL.createObjectURL(blob), file };
         });
         setBusy(false);
+        countFirstFrame(onFirstFrame);
       })
       .catch(() => {
         if (!cancelled) {
@@ -166,6 +189,8 @@ export function PhotoFrame({ t, donorUnlocked }: { t: VDict; donorUnlocked: bool
     return () => {
       cancelled = true;
     };
+    // onFirstFrame only matters once per browser; redrawing must not depend on it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [photo, donor, donorUnlocked, f]);
 
   async function choose(e: React.ChangeEvent<HTMLInputElement>) {

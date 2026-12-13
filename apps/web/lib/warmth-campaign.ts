@@ -53,6 +53,7 @@ export type CampaignStats = {
   donors: number;
   letters: number; // written (pending + approved; rejected ones are not counted)
   volunteers: number; // sign-ups through the campaign page
+  frames: number; // people (browsers) who made a photo frame
 };
 
 /** What the public page and /api/victory/stats receive: raised and donors only when switched on. */

@@ -7,7 +7,7 @@ const CACHE_MS = 20_000;
 let cached: { at: number; value: Promise<CampaignStats> } | null = null;
 
 async function compute(): Promise<CampaignStats> {
-  const [donations, letters, volunteers] = await Promise.all([
+  const [donations, letters, volunteers, frames] = await Promise.all([
     // Only donations made through the campaign page, and only once shurjoPay confirmed them.
     prisma.donation.aggregate({
       where: { campaign: WARMTH.id, status: "COMPLETED" },
@@ -16,6 +16,7 @@ async function compute(): Promise<CampaignStats> {
     }),
     prisma.victoryLetter.count({ where: { status: { not: "REJECTED" } } }),
     prisma.volunteerApplication.count({ where: { source: WARMTH.id } }),
+    prisma.frameUse.count(),
   ]);
   const prices = itemPrices();
   // Online (confirmed shurjoPay) donations plus what was raised offline (WARMTH.raisedOffline).
@@ -32,6 +33,7 @@ async function compute(): Promise<CampaignStats> {
     donors: donations._count._all + offline.donors,
     letters,
     volunteers,
+    frames,
   };
 }
 

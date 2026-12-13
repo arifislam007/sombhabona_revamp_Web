@@ -16,7 +16,7 @@ import { Reveal } from "@/components/reveal";
 
 const POLL_MS = 30_000;
 
-export type Bump = (key: "letters" | "volunteers") => void;
+export type Bump = (key: "letters" | "volunteers" | "frames") => void;
 
 export function WarmthLanding({ initialStats, thanks }: { initialStats: PublicCampaignStats | null; thanks: boolean }) {
   const [lang, setLang] = useState<VLang>("bn");
@@ -55,6 +55,7 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: PublicCa
   const tiles = [
     [n(stats?.items), t.stats.blankets, "#donate"],
     [n(stats?.letters), t.stats.letters, "#letters"],
+    [n(stats?.frames), t.stats.frames, "#frame"],
     [n(stats?.volunteers), t.stats.volunteers, "#volunteer"],
   ] as const;
 
@@ -149,7 +150,7 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: PublicCa
           <section aria-label={t.stats.title} className="border-b border-border bg-muted/40">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <h2 className="sr-only">{t.stats.title}</h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 {tiles.map(([value, label, href]) => (
                   <li key={href}>
                     <a
@@ -166,7 +167,7 @@ export function WarmthLanding({ initialStats, thanks }: { initialStats: PublicCa
           </section>
 
           <DonateForm t={t} lang={lang} prices={stats?.prices ?? null} />
-          <PhotoFrame t={t} donorUnlocked={thanks} />
+          <PhotoFrame t={t} donorUnlocked={thanks} onFirstFrame={() => bump("frames")} />
           <Letters t={t} lang={lang} written={stats?.letters} onSent={() => bump("letters")} />
           <VolunteerForm t={t} lang={lang} joined={stats?.volunteers} onJoined={() => bump("volunteers")} />
         </main>
