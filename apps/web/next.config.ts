@@ -30,6 +30,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Links from the old website (e.g. sombhabona.org/donation, shared on social media and printed
+  // material) open the donation section of the home page. Permanent, so search engines update too.
+  // Only these exact paths: /donate/success, /donate/failed and /donate/pending are unaffected.
+  async redirects() {
+    return [
+      { source: "/donation", destination: "/#donation", permanent: true },
+      { source: "/donate", destination: "/#donation", permanent: true },
+    ];
+  },
   images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [
