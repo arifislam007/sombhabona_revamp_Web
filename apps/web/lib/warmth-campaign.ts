@@ -13,7 +13,7 @@ export const WARMTH = {
   // Already raised outside the website (cash, bank, direct gifts). Added to the online totals on
   // the progress bar. Update these numbers as offline gifts come in, then redeploy.
   // donors = how many people gave those offline gifts (added to the online donor count).
-  raisedOffline: { blankets: 0, sweaters: 501, donors: 0 },
+  raisedOffline: { blankets: 80, sweaters: 501, donors: 0 },
   // Show "সংগৃহীত" (amount raised) and "জন দাতা" (donors) on the public progress card.
   // Hidden for now; staff still see both in the admin area. Set to true to show them again.
   showRaisedAndDonors: false,
