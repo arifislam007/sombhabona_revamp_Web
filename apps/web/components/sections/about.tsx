@@ -1,11 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { Shield, Star, CheckCircle, UserRound, Quote as QuoteIcon } from "lucide-react";
+import { Shield, Star, CheckCircle, UserRound, Quote as QuoteIcon, PlayCircle } from "lucide-react";
 import type { Dict } from "@/lib/i18n";
 import { siteConfig } from "@/content/site";
 import { founder, team, type TeamMember } from "@/content/team";
 import { Reveal } from "@/components/reveal";
+import { AboutVideos } from "@/components/sections/about-videos";
+
+// https://youtu.be/5RkZPt3-Tug
+const ABOUT_VIDEO_ID = "5RkZPt3-Tug";
 
 function initialsOf(name: string) {
   return name
@@ -78,7 +82,9 @@ export function About({ t }: { t: Dict }) {
                 ))}
               </div>
             </div>
+
           </Reveal>
+
 
           <Reveal delay={150}>
             <div className="bg-gradient-to-br from-primary/5 to-secondary/5 dark:from-primary/10 dark:to-secondary/10 rounded-3xl p-6 border border-primary/10">
@@ -115,15 +121,33 @@ export function About({ t }: { t: Dict }) {
                 ))}
               </ul>
             </div>
+          </Reveal>
+        </div>
 
-            <div className="mt-8 rounded-2xl border border-border p-6">
-              <h3 className="font-bold text-foreground mb-4">Contact</h3>
-              <dl className="space-y-2 text-sm text-muted-foreground">
-                <div>{siteConfig.contact.address}</div>
-                <div>{siteConfig.contact.phones.join(" · ")}</div>
-                <div>{siteConfig.contact.emails.join(" · ")}</div>
-              </dl>
+        {/* Videos get their own row under both columns, so "Watch our story" and "More videos"
+            start at the same height whatever the length of the text above them. */}
+        <div className="mt-16 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <Reveal>
+            <h3 className="flex items-center gap-2 font-bold text-foreground mb-3">
+              <PlayCircle size={18} className="text-primary" aria-hidden="true" /> {t.about.video}
+            </h3>
+            {/* youtube-nocookie: YouTube's privacy-enhanced player (no tracking cookies until play).
+                Lazy, so it only loads when the visitor scrolls near it. */}
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${ABOUT_VIDEO_ID}?rel=0`}
+                title={t.about.videoTitle}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+              />
             </div>
+          </Reveal>
+
+          <Reveal delay={150}>
+            <AboutVideos t={t} />
           </Reveal>
         </div>
       </div>

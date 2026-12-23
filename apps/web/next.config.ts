@@ -3,16 +3,18 @@ import type { NextConfig } from "next";
 
 // Content-Security-Policy. Next.js emits inline bootstrap scripts, so 'unsafe-inline' is still
 // needed for scripts (a per-request nonce would make every page dynamic). Everything else is
-// locked to our own origin; the only external allowance is the Google Maps embed.
+// locked to our own origin; the only external allowances are the Google Maps, YouTube and Google Drive embeds.
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // YouTube video thumbnails (About section video cards and the admin video list).
+  "img-src 'self' data: blob: https://i.ytimg.com",
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-  "frame-src https://www.google.com",
+  // Google Maps (contact), YouTube's privacy-enhanced player and Google Drive videos (About section).
+  "frame-src https://www.google.com https://www.youtube-nocookie.com https://drive.google.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

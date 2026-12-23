@@ -90,6 +90,24 @@ model FrameUse {
   createdAt DateTime @default(now())
 }
 
+enum VideoProvider {
+  YOUTUBE
+  DRIVE
+}
+
+// Extra videos added by staff in the admin area, shown in the About section next to the main video.
+// Only the provider's video id is stored; the link is rebuilt from it (never stored as raw HTML).
+model Video {
+  id        String        @id @default(cuid())
+  title     String?
+  provider  VideoProvider
+  videoId   String
+  visible   Boolean       @default(true)
+  createdAt DateTime      @default(now())
+
+  @@index([visible, createdAt])
+}
+
 enum LetterStatus {
   PENDING
   APPROVED

@@ -37,6 +37,10 @@ export const T = {
       visionText:
         "A future where every citizen is solvent, well-educated, and empowered to contribute positively to society.",
       values: "Focus Areas",
+      video: "Watch our story",
+      videoTitle: "Sombhabona video",
+      moreVideos: "More videos",
+      play: "Play video",
       founder: "Our Founder",
       founderQuote:
         "If we can ensure their quality and skill-based education, we can build a bright future for them.",
@@ -228,6 +232,10 @@ export const T = {
       visionText:
         "এমন একটি ভবিষ্যৎ যেখানে প্রতিটি নাগরিক সচ্ছল, সুশিক্ষিত এবং সমাজে ইতিবাচক অবদান রাখতে সক্ষম।",
       values: "মূল কার্যক্ষেত্র",
+      video: "আমাদের গল্প দেখুন",
+      videoTitle: "সম্ভাবনার ভিডিও",
+      moreVideos: "আরও ভিডিও",
+      play: "ভিডিও চালান",
       founder: "আমাদের প্রতিষ্ঠাতা",
       founderQuote:
         "আমরা যদি তাদের মানসম্মত ও দক্ষতাভিত্তিক শিক্ষা নিশ্চিত করতে পারি, তাহলে তাদের জন্য একটি উজ্জ্বল ভবিষ্যৎ গড়ে তুলতে পারব।",
