@@ -1,7 +1,48 @@
 "use client";
 
 import { fmtNum, fmtTaka, type VDict, type VLang } from "@/lib/victory-i18n";
-import type { PublicCampaignStats } from "@/lib/warmth-campaign";
+import type { Distribution as DistributionCounts, PublicCampaignStats } from "@/lib/warmth-campaign";
+
+const MONTHS: Record<VLang, string[]> = {
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  bn: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
+};
+
+// How much of what was collected has already reached families (entered by staff in admin).
+function Distribution({ counts, funded, t, lang }: { counts: DistributionCounts; funded: number; t: VDict; lang: VLang }) {
+  const { blankets, sweaters, asOf } = counts;
+  const given = blankets + sweaters;
+  if (given === 0) return null;
+  const of = Math.max(funded, given);
+  const pct = Math.min(100, (given / of) * 100);
+  // Spelled out by hand: Node and browsers spell Bangla month names differently ("জানুয়ারী" vs
+  // "জানুয়ারি"), which would make the server and browser disagree about the page.
+  const [, month, day] = asOf.split("-").map(Number);
+  const date = `${fmtNum(day, lang)} ${MONTHS[lang][month - 1]}`;
+
+  return (
+    <div className="mt-5 border-t border-[#e6efe9] pt-5">
+      <div className="flex items-baseline justify-between gap-3 mb-2">
+        <p className="text-sm font-semibold text-[#3d4a43]">
+          {t.progress.distributed} <span className="font-normal text-[#5b6a62]">({t.progress.asOf(date)})</span>
+        </p>
+        <p className="text-sm text-[#5b6a62] whitespace-nowrap">
+          <span className="text-2xl font-extrabold text-flag-red tabular-nums">{fmtNum(given, lang)}</span> / {fmtNum(of, lang)}
+        </p>
+      </div>
+      <div
+        role="progressbar"
+        aria-label={`${t.progress.distributed} (${t.progress.asOf(date)})`}
+        aria-valuemin={0}
+        aria-valuemax={of}
+        aria-valuenow={given}
+        className="h-3 rounded-full bg-[#fde8eb] overflow-hidden"
+      >
+        <div className="h-full rounded-full bg-flag-red transition-[width] duration-1000 ease-out" style={{ width: `${Math.max(pct, 2)}%` }} />
+      </div>
+    </div>
+  );
+}
 
 export function Progress({ stats, t, lang }: { stats: PublicCampaignStats | null; t: VDict; lang: VLang }) {
   const goal = stats?.goal ?? 1971;
@@ -69,13 +110,7 @@ export function Progress({ stats, t, lang }: { stats: PublicCampaignStats | null
           </dl>
         )
       )}
-      {stats && (
-        <p className="mt-4 text-xs text-[#5b6a62]">
-          {t.donate.count.blankets(fmtNum(stats.blankets, lang))} · {t.donate.count.sweaters(fmtNum(stats.sweaters, lang))}
-          <span aria-hidden="true"> · </span>
-          {t.donate.items.blankets} {fmtTaka(stats.prices.blankets, lang)}, {t.donate.items.sweaters} {fmtTaka(stats.prices.sweaters, lang)}
-        </p>
-      )}
+      {stats && <Distribution counts={stats.distributed} funded={funded} t={t} lang={lang} />}
     </div>
   );
 }

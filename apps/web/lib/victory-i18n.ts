@@ -19,6 +19,8 @@ export const VT = {
       donors: "donors",
       raised: "raised",
       reached: "Goal reached. Thank you, Bangladesh!",
+      distributed: "Distributed so far",
+      asOf: (date: string) => `as of ${date}`,
       live: "Updates live",
     },
     donate: {
@@ -120,6 +122,8 @@ export const VT = {
       donors: "জন দাতা",
       raised: "সংগৃহীত",
       reached: "লক্ষ্য পূরণ হয়েছে। ধন্যবাদ বাংলাদেশ!",
+      distributed: "এ পর্যন্ত বিতরণ করা হয়েছে",
+      asOf: (date: string) => `${date} পর্যন্ত`,
       live: "সরাসরি হালনাগাদ",
     },
     donate: {
