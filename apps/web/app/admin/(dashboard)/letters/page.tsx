@@ -5,8 +5,10 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { formatDate, formatTaka, type SearchParams } from "@/lib/admin-data";
 import { getCampaignStats } from "@/lib/warmth-stats";
 import { WARMTH } from "@/lib/warmth-campaign";
+import { getCampaignCounts } from "@/lib/warmth-counts";
 import { TableShell, td, th } from "@/components/admin/list-tools";
 import { LetterActions } from "@/components/admin/letter-actions";
+import { CampaignCountsForm } from "@/components/admin/campaign-counts-form";
 
 export const metadata: Metadata = { title: "Victory Day campaign" };
 
@@ -23,10 +25,16 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
   const sp = await searchParams;
   const view: View = VIEWS.some((v) => v.key === sp.show) ? (sp.show as View) : "PENDING";
 
-  const [stats, counts, rows] = await Promise.all([
-    getCampaignStats(),
+  const [stats, counts, rows, campaignCounts, online] = await Promise.all([
+    getCampaignStats(true),
     prisma.victoryLetter.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.victoryLetter.findMany({ where: { status: view }, orderBy: { createdAt: "desc" }, take: SHOW }),
+    getCampaignCounts(),
+    // Online part only (confirmed shurjoPay campaign donations), so the form can show live totals.
+    prisma.donation.aggregate({
+      where: { campaign: WARMTH.id, status: "COMPLETED" },
+      _sum: { blankets: true, sweaters: true },
+    }),
   ]);
   const countOf = (s: View) => counts.find((c) => c.status === s)?._count._all ?? 0;
 
@@ -35,6 +43,7 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
     ["Blankets · sweaters", `${stats.blankets.toLocaleString("en-US")} · ${stats.sweaters.toLocaleString("en-US")}`],
     ["Raised (completed)", formatTaka(stats.raised)],
     ["Donors", stats.donors.toLocaleString("en-US")],
+    ["Distributed", `${(stats.distributed.blankets + stats.distributed.sweaters).toLocaleString("en-US")} (${stats.distributed.blankets} · ${stats.distributed.sweaters})`],
     ["Letters written", stats.letters.toLocaleString("en-US")],
     ["Volunteer sign-ups", stats.volunteers.toLocaleString("en-US")],
     ["Photo frames made", stats.frames.toLocaleString("en-US")],
@@ -44,9 +53,15 @@ export default async function LettersPage({ searchParams }: { searchParams: Prom
     <>
       <h1 className="mb-2 font-display text-2xl font-bold text-foreground">Victory Day campaign</h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        Counts on the public <Link href="/victory" className="underline">/victory</Link> page (refreshed every ~20 s). Blanket {formatTaka(stats.prices.blankets)}, sweater {formatTaka(stats.prices.sweaters)}. Totals include gifts raised offline: {WARMTH.raisedOffline.blankets} blankets and {WARMTH.raisedOffline.sweaters} sweaters from {WARMTH.raisedOffline.donors} donors (set in lib/warmth-campaign.ts).
+        Counts on the public <Link href="/victory" className="underline">/victory</Link> page (refreshed every ~20 s). Blanket {formatTaka(stats.prices.blankets)}, sweater {formatTaka(stats.prices.sweaters)}. Totals include the offline gifts entered below.
       </p>
-      <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+      <CampaignCountsForm
+        initial={{ offline: campaignCounts.offline, distributed: campaignCounts.distributed }}
+        onlineItems={{ blankets: online._sum.blankets ?? 0, sweaters: online._sum.sweaters ?? 0 }}
+        updatedAt={campaignCounts.updatedAt ? formatDate(campaignCounts.updatedAt) : null}
+      />
+
+      <dl className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {tiles.map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-border bg-card p-4">
             <dt className="text-xs text-muted-foreground">{label}</dt>

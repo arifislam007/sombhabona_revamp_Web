@@ -90,6 +90,19 @@ model FrameUse {
   createdAt DateTime @default(now())
 }
 
+// Victory Day campaign numbers that staff enter in the admin area (one row per campaign):
+// gifts collected outside the website, and how many have been handed out to families.
+model CampaignCounts {
+  id              String   @id // campaign id, e.g. "warmth-2026"
+  offlineBlankets Int      @default(0)
+  offlineSweaters Int      @default(0)
+  offlineDonors   Int      @default(0)
+  distBlankets    Int      @default(0)
+  distSweaters    Int      @default(0)
+  distAsOf        String // YYYY-MM-DD (Dhaka): the date the distribution numbers are correct for
+  updatedAt       DateTime @updatedAt
+}
+
 enum VideoProvider {
   YOUTUBE
   DRIVE

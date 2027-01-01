@@ -10,10 +10,8 @@ export const WARMTH = {
   // Asia/Dhaka. The campaign runs for the whole month, like the Victory Day theme.
   start: "2026-12-01T00:00:00+06:00",
   end: "2027-01-01T00:00:00+06:00",
-  // Already raised outside the website (cash, bank, direct gifts). Added to the online totals on
-  // the progress bar. Update these numbers as offline gifts come in, then redeploy.
-  // donors = how many people gave those offline gifts (added to the online donor count).
-  raisedOffline: { blankets: 80, sweaters: 1001, donors: 0 },
+  // Offline collection and distribution numbers are entered by staff in the admin area
+  // (Victory Day tab) and stored in the CampaignCounts table; see lib/warmth-counts.ts.
   // Show "সংগৃহীত" (amount raised) and "জন দাতা" (donors) on the public progress card.
   // Hidden for now; staff still see both in the admin area. Set to true to show them again.
   showRaisedAndDonors: false,
@@ -43,9 +41,22 @@ export function basketTotal(items: ItemCounts, prices: Prices): number {
   return items.blankets * prices.blankets + items.sweaters * prices.sweaters;
 }
 
+/** Handed out to families so far (shown under the collection bar while not 0). */
+export type Distribution = { blankets: number; sweaters: number; asOf: string }; // asOf: YYYY-MM-DD, Dhaka
+
+/** What staff enter in the admin area. */
+export type CampaignCountsInput = {
+  offline: { blankets: number; sweaters: number; donors: number }; // collected outside the website
+  distributed: Distribution;
+};
+
+/** Largest number the admin form accepts for any count. */
+export const MAX_COUNT = 100_000;
+
 export type CampaignStats = {
   goal: number; // blankets + sweaters
   prices: Prices;
+  distributed: Distribution;
   blankets: number; // funded by completed campaign donations
   sweaters: number;
   items: number; // blankets + sweaters, measured against the goal
